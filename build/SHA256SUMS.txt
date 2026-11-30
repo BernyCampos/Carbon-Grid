@@ -1,0 +1,2 @@
+88059036c8fea334f9d39d11680cc31e0dbdf98a2c0a495b16fb3813fed92dd3  Carbon-Grid-0.5.2.zip
+212c9a9d038f2eda393d20f6943d6fbd735cac0dbc025bbcac87c90c26f84204  Carbon-Grid-0.5.2-source.zip
