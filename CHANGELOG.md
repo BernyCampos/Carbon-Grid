@@ -2,7 +2,8 @@
 
 ## 0.5.2 — Documentation refresh (2026-11-30)
 
-- Rebuilt the Spanish README from the implementation and included four original screenshots.
+- Rebuilt the README from the implementation and included four original screenshots.
+- Translated the entire README into English, including navigation, tables and image descriptions.
 - Included README images in both installable and source packages.
 - Documented configuration defaults, limits, presets, integration and validation scope.
 - Added Windows browser detection and CHROME_BIN support to the existing CSS test.

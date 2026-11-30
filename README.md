@@ -1,90 +1,90 @@
 # Carbon Grid
 
-Tema visual para **Pelican Panel** con fondo de microcuadrícula, superficies sólidas, bordes definidos y paletas independientes para modo claro y oscuro.
+A visual theme for **Pelican Panel** featuring a micro-grid background, solid surfaces, crisp borders, and independent light and dark color palettes.
 
-**Versión:** 0.5.2 · **Autor:** BernyC · **Licencia:** MIT  
-**Destino declarado en el manifiesto:** Pelican Panel 1.0.0-rc.4 · API de plugins 1 · paneles `app`, `admin` y `server`.
+**Version:** 0.5.2 · **Author:** BernyC · **License:** MIT  
+**Declared manifest target:** Pelican Panel 1.0.0-rc.4 · Plugin API 1 · `app`, `admin`, and `server` panels.
 
-![Lista de servidores con tarjetas oscuras, indicadores de estado y fondo de cuadrícula](docs/images/servers.png)
+![Server list with dark cards, status indicators, and a grid background](docs/images/servers.png)
 
-## Contenido
+## Contents
 
-- [Funcionalidades](#funcionalidades)
-- [Capturas](#capturas)
-- [Instalación](#instalación)
-- [Configuración](#configuración)
-- [Identificadores e integración](#identificadores-e-integración)
-- [Desarrollo y empaquetado](#desarrollo-y-empaquetado)
-- [Solución de problemas](#solución-de-problemas)
-- [Licencia](#licencia)
+- [Features](#features)
+- [Screenshots](#screenshots)
+- [Installation](#installation)
+- [Configuration](#configuration)
+- [Identifiers and integration](#identifiers-and-integration)
+- [Development and packaging](#development-and-packaging)
+- [Troubleshooting](#troubleshooting)
+- [License](#license)
 
-## Funcionalidades
+## Features
 
-- Integración con el selector nativo de temas mediante `HasTheme`.
-- Cuadrícula de 28 × 28 px y franja superior de acento; superficies con bordes de 1 px y sombras discretas.
-- Estilos para navegación, tarjetas, tablas, formularios, botones, pestañas, ventanas modales y menús desplegables de Filament.
-- Nueve colores configurables por modo: fondo, superficie, acento, secundario, texto, texto secundario, peligro, éxito y advertencia.
-- Cuatro paletas iniciales y siete controles de estructura y apariencia.
-- Guardado de los ajustes en el `.env` del panel mediante variables `CARBON_GRID_*`.
-- CSS limitado al tema activo con `@scope` y el marcador `carbon-grid-active`.
-- Reglas para foco visible, reducción de movimiento y reducción de transparencia; ajustes de espaciado bajo 700 px.
+- Integration with Pelican's native theme switcher through `HasTheme`.
+- A 28 × 28 px background grid and top accent strip, with 1 px surface borders and subtle shadows.
+- Styles for Filament navigation, cards, tables, forms, buttons, tabs, modals, and dropdown menus.
+- Nine configurable colors per mode: background, surface, accent, secondary, text, muted text, danger, success, and warning.
+- Four starting palettes and seven structure and appearance controls.
+- Settings saved to the panel's `.env` file through `CARBON_GRID_*` variables.
+- CSS scoped to the active theme using `@scope` and the `carbon-grid-active` marker.
+- Visible focus styles, reduced-motion and reduced-transparency rules, and spacing adjustments below 700 px.
 
-Carbon Grid cambia la presentación del panel. La consola, la gestión de archivos, las métricas y los controles de servidores mostrados pertenecen a Pelican o a los plugins instalados. El tema no implementa esas herramientas ni añade un backend de administración.
+Carbon Grid changes the panel's appearance. The console, file manager, metrics, and server controls shown in the screenshots belong to Pelican or installed plugins. The theme does not implement those tools or add an administration backend.
 
-## Capturas
+## Screenshots
 
-Las cuatro capturas originales están incluidas en `docs/images/`, sin depender de un alojamiento externo. Muestran una instalación personalizada en modo oscuro con acentos rosa y naranja, coherentes con **Studio Crimson**; los valores iniciales del código son naranja y azul. El nombre «Bexx Studios», los servidores y otros plugins visibles pertenecen a esa instalación.
+All four original screenshots are included in `docs/images/`, without relying on external image hosting. They show a customized dark-mode installation with pink and orange accents consistent with **Studio Crimson**; the code defaults to orange and blue. The “Bexx Studios” branding, servers, and other visible plugins belong to that installation.
 
-### Servidores
+### Servers
 
-La imagen de portada muestra el listado de servidores, sus tarjetas y los indicadores de estado y uso de recursos.
+The cover image shows the server list, cards, status indicators, and resource usage.
 
-### Consola
+### Console
 
-![Consola de un servidor con controles Start, Restart y Stop, tarjetas de recursos y salida de registros](docs/images/console.png)
+![Server console with Start, Restart, and Stop controls, resource cards, and log output](docs/images/console.png)
 
-### Archivos
+### Files
 
-![Gestor de archivos con navegación lateral, búsqueda, acciones y tabla de carpetas](docs/images/files.png)
+![File manager with sidebar navigation, search, actions, and a folder table](docs/images/files.png)
 
-### Ajustes del tema
+### Theme settings
 
-![Formulario de ajustes con selector de paleta, nueve colores del modo oscuro y comienzo de la sección de modo claro](docs/images/settings.png)
+![Settings form with a palette selector, nine dark-mode colors, and the beginning of the light-mode section](docs/images/settings.png)
 
-Las capturas documentan el modo oscuro. La paleta clara está implementada en el código, pero no se incluye una captura de ella.
+The screenshots document dark mode. The light palette is implemented in the code, but a light-mode screenshot is not included.
 
-## Instalación
+## Installation
 
-1. Comprueba que tu instalación de Pelican admite la API de temas `HasTheme`. El manifiesto de este paquete declara `1.0.0-rc.4`; no se ha certificado aquí compatibilidad con otras versiones.
-2. Usa **`Carbon-Grid-0.5.2.zip`**, el paquete instalable generado en `build/`. El archivo `Carbon-Grid-0.5.2-source.zip` incluye además pruebas y herramientas de desarrollo.
-3. En el panel de administración, abre **Plugins** e importa el ZIP instalable.
-4. Habilita **Carbon Grid** y selecciónalo mediante el selector de temas del panel.
-5. Abre sus ajustes, guarda la apariencia deseada y recarga la página.
+1. Check that your Pelican installation supports the `HasTheme` API. This package's manifest declares `1.0.0-rc.4`; compatibility with other versions has not been certified here.
+2. Use **`Carbon-Grid-0.5.2.zip`**, the installable package generated in `build/`. The `Carbon-Grid-0.5.2-source.zip` archive also includes tests and development tools.
+3. Open **Plugins** in the administration panel and import the installable ZIP.
+4. Enable **Carbon Grid** and select it using the panel's native theme switcher.
+5. Open its settings, save your preferred appearance, and reload the page.
 
-Si recibiste el archivo completo `carbon-grid.zip`, descomprímelo primero: el instalable está dentro de `carbon-grid/build/`. No subas ese contenedor completo como plugin.
+If you received the complete `carbon-grid.zip` archive, extract it first: the installable package is inside `carbon-grid/build/`. Do not upload the complete outer archive as a plugin.
 
-El tema necesita un navegador con soporte para `@scope`, `:has()` y `color-mix()`. Usa una versión reciente y comprueba el resultado en los navegadores de tus usuarios. El paquete contiene PHP y CSS; no incluye una aplicación independiente ni un proceso propio de compilación con npm.
+The theme requires a browser that supports `@scope`, `:has()`, and `color-mix()`. Use a recent version and check the result in your users' browsers. The package contains PHP and CSS; it does not include a standalone application or its own npm build process.
 
-## Configuración
+## Configuration
 
-### Paletas iniciales
+### Starting palettes
 
-En **Starting palette** puedes elegir:
+The **Starting palette** selector offers:
 
-| Opción | Acento / secundario oscuro | Acento / secundario claro |
+| Option | Dark accent / secondary | Light accent / secondary |
 | --- | --- | --- |
 | Signal Amber | `#ff7a3d` / `#60a5fa` | `#d94e1f` / `#2563eb` |
 | Blueprint Cobalt | `#38bdf8` / `#818cf8` | `#0369a1` / `#4338ca` |
 | Phosphor Mint | `#34d399` / `#2dd4bf` | `#047857` / `#0f766e` |
 | Studio Crimson | `#f43f5e` / `#fb923c` | `#be123c` / `#c2410c` |
 
-Elegir una paleta restablece **todos los campos** a los valores iniciales y después aplica sus variaciones. Phosphor Mint también establece la intensidad de cuadrícula en `0.12`. **Custom** deja los valores actuales intactos; no recupera una configuración anterior. El nombre de la paleta no se guarda como ajuste independiente: se guardan los valores resultantes.
+Choosing a palette resets **all fields** to their defaults before applying the preset's variations. Phosphor Mint also sets grid intensity to `0.12`. **Custom** leaves the current values unchanged; it does not restore a previous configuration. The palette name is not saved as a separate setting: the resulting values are saved instead.
 
-### Colores
+### Colors
 
-Los colores aceptan formato hexadecimal de seis dígitos: `#RRGGBB`.
+Colors accept six-digit hexadecimal values: `#RRGGBB`.
 
-| Campo del formulario | Clave oscura | Valor oscuro | Valor claro |
+| Form field | Dark key | Dark default | Light default |
 | --- | --- | --- | --- |
 | Canvas background | `bg` | `#0d0e11` | `#f4f3ef` |
 | Panel surface | `surface` | `#16181d` | `#ffffff` |
@@ -96,25 +96,25 @@ Los colores aceptan formato hexadecimal de seis dígitos: `#RRGGBB`.
 | Success | `success` | `#34d399` | `#137a4b` |
 | Warning | `warning` | `#fbbf24` | `#a15c07` |
 
-Las claves claras añaden `light_`, por ejemplo `light_bg`. El CSS aplica esos valores cuando el elemento `html` no tiene la clase `dark`. Los colores semánticos registrados mediante `getThemeColors()` se calculan a partir de las claves oscuras; el CSS adapta los componentes que cubre al modo claro. Los componentes de terceros pueden necesitar ajustes propios.
+Light-mode keys use the `light_` prefix, such as `light_bg`. The CSS applies these values when the `html` element does not have the `dark` class. Semantic colors registered through `getThemeColors()` are calculated from the dark-mode keys; the CSS adapts the components it covers to light mode. Third-party components may need their own adjustments.
 
 ### Grid & structure
 
-| Control | Clave | Inicial | Rango admitido | Efecto |
+| Control | Key | Default | Accepted range | Effect |
 | --- | --- | --- | --- | --- |
-| Surface density | `opacity` | `0.96` | `0.35–1` | Mezcla del color de superficie con el fondo |
-| Overlay frost (px) | `blur` | `6` | `0–48` | Desenfoque de la superposición modal |
-| Corner chamfer (px) | `radius` | `6` | `4–32` | Radio base de las superficies; algunos controles usan un radio derivado |
-| Sidebar width (px) | `sidebar` | `248` | `200–320` | Ancho de la barra lateral |
-| Base text size (px) | `font` | `14` | `12–18` | Tamaño base; algunos componentes tienen tamaños específicos |
-| Grid intensity | `glow` | `0.14` | `0–0.5` | Intensidad de las líneas del fondo |
-| Frame contrast | `border` | `0.16` | `0.05–0.35` | Contraste de los bordes |
+| Surface density | `opacity` | `0.96` | `0.35–1` | Blends the surface color with the background |
+| Overlay frost (px) | `blur` | `6` | `0–48` | Blurs the modal overlay |
+| Corner chamfer (px) | `radius` | `6` | `4–32` | Base surface radius; some controls use a derived radius |
+| Sidebar width (px) | `sidebar` | `248` | `200–320` | Sidebar width |
+| Base text size (px) | `font` | `14` | `12–18` | Base font size; some components have their own sizes |
+| Grid intensity | `glow` | `0.14` | `0–0.5` | Background grid line intensity |
+| Frame contrast | `border` | `0.16` | `0.05–0.35` | Border contrast |
 
-### Persistencia
+### Persistence
 
-El formulario valida los datos antes de escribirlos en el `.env` del panel. Guarda y recarga para aplicar los cambios. La configuración es compartida por la instalación, no una paleta individual por usuario.
+The form validates settings before writing them to the panel's `.env` file. Save and reload to apply changes. Configuration is shared across the installation rather than stored as an individual palette for each user.
 
-Cada clave corresponde a `CARBON_GRID_` seguido de su nombre en mayúsculas. Ejemplo para ajustar los acentos manualmente:
+Each key maps to `CARBON_GRID_` followed by its uppercase name. For example, to adjust the accents manually:
 
 ```dotenv
 CARBON_GRID_ACCENT="#f43f5e"
@@ -125,28 +125,28 @@ CARBON_GRID_RADIUS=6
 CARBON_GRID_SIDEBAR=248
 ```
 
-Conserva las comillas en los colores al editar `.env`. Si se edita ese archivo manualmente y el panel utiliza configuración en caché, actualiza esa caché siguiendo el procedimiento de tu instalación. Si cualquier valor de configuración falla la validación, el tema utiliza el conjunto completo de valores iniciales.
+Keep color values quoted when editing `.env`. If you edit this file manually and the panel uses cached configuration, refresh that cache according to your installation's procedure. If any configuration value fails validation, the theme falls back to the complete set of defaults.
 
-## Identificadores e integración
+## Identifiers and integration
 
-| Uso | Identificador |
+| Purpose | Identifier |
 | --- | --- |
-| Nombre visible | `Carbon Grid` |
-| ID del plugin y carpeta instalada | `carbon-grid` |
-| Namespace PHP | `CarbonGrid` |
-| Clase | `CarbonGridPlugin` |
-| Configuración | `config/carbon-grid.php` y clave `carbon-grid` |
-| Variables de entorno | `CARBON_GRID_*` |
-| Variables CSS | `--cg-*` |
-| Marcador de activación | `carbon-grid-active` |
-| Estilo dinámico | `carbon-grid-variables` |
-| Entrada CSS en Pelican | `plugins/carbon-grid/resources/css/theme.css` |
+| Display name | `Carbon Grid` |
+| Plugin ID and installed directory | `carbon-grid` |
+| PHP namespace | `CarbonGrid` |
+| Class | `CarbonGridPlugin` |
+| Configuration | `config/carbon-grid.php` and the `carbon-grid` key |
+| Environment variables | `CARBON_GRID_*` |
+| CSS variables | `--cg-*` |
+| Activation marker | `carbon-grid-active` |
+| Dynamic style element | `carbon-grid-variables` |
+| Pelican CSS entry point | `plugins/carbon-grid/resources/css/theme.css` |
 
-El tema mantiene vacíos `register()` y `boot()` y expone sus estilos, colores y marcador mediante `HasTheme`. No incorpora migraciones ni recursos remotos de fuentes en su CSS.
+The theme leaves `register()` and `boot()` empty and exposes its styles, colors, and marker through `HasTheme`. It includes no database migrations or remote font resources in its CSS.
 
-El manifiesto conserva una URL de actualizaciones del Hub de Pelican. Su disponibilidad y publicación no están verificadas; incluirla no garantiza actualizaciones automáticas. Publicar un repositorio o generar un ZIP tampoco publica ese canal por sí solo.
+The manifest retains a Pelican Hub update URL. Its availability and publication have not been verified; including it does not guarantee automatic updates. Publishing a repository or generating a ZIP does not publish that update channel by itself.
 
-## Desarrollo y empaquetado
+## Development and packaging
 
 ```text
 carbon-grid/
@@ -154,48 +154,48 @@ carbon-grid/
 ├── src/CarbonGridPlugin.php
 ├── config/carbon-grid.php
 ├── resources/css/theme.css
-├── docs/images/                  # Cuatro capturas originales
-├── tests/                       # Contratos e integración CSS en navegador
-├── tools/package.py             # ZIP instalable, fuentes y hashes
-├── build/                       # Paquetes generados
+├── docs/images/                  # Four original screenshots
+├── tests/                       # Contract checks and browser CSS integration
+├── tools/package.py             # Installable ZIP, source archive, and checksums
+├── build/                       # Generated packages
 ├── README.md
 ├── CHANGELOG.md
 └── LICENSE
 ```
 
-Desde la raíz del proyecto, con Node.js, Python 3.10+ y Chrome/Chromium disponibles:
+From the project root, with Node.js, Python 3.10+, and Chrome/Chromium available:
 
 ```sh
 node --test tests/theme-switcher.test.mjs tests/browser-css.test.mjs
 python tools/package.py
 ```
 
-La prueba de navegador detecta Chrome/Chromium en Linux y Chrome/Edge en las ubicaciones habituales de Windows. Puedes indicar un ejecutable mediante `CHROME_BIN`.
+The browser test detects Chrome/Chromium on Linux and Chrome/Edge in common Windows locations. You can specify an executable through `CHROME_BIN`.
 
-El empaquetador genera:
+The packaging tool generates:
 
-- `build/Carbon-Grid-0.5.2.zip`: plugin instalable, documentación, licencia y capturas.
-- `build/Carbon-Grid-0.5.2-source.zip`: lo anterior más pruebas y herramientas.
-- `build/SHA256SUMS.txt`: hashes SHA-256 de ambos ZIP.
+- `build/Carbon-Grid-0.5.2.zip`: the installable plugin, documentation, license, and screenshots.
+- `build/Carbon-Grid-0.5.2-source.zip`: everything above, plus tests and tools.
+- `build/SHA256SUMS.txt`: SHA-256 checksums for both ZIP archives.
 
-Las capturas se incluyen en **ambos paquetes**, para que el README siga funcionando después de extraerlos. Los paquetes no se incluyen recursivamente dentro de sí mismos.
+Screenshots are included in **both packages**, so the README remains usable after extraction. Packages are not recursively included inside themselves.
 
-La opción `--repository propietario/repositorio` genera además `build/update.json` con una URL esperada de release `v0.5.2`; no crea esa release, no sube archivos y no cambia la URL del manifiesto. Úsala únicamente al preparar un canal de distribución real.
+The `--repository owner/repository` option also generates `build/update.json` with an expected `v0.5.2` release URL. It does not create that release, upload files, or change the manifest URL. Use it only when preparing an actual distribution channel.
 
-Las pruebas incluidas comprueban el manifiesto, el registro del tema y estilos calculados en páginas mínimas claras, oscuras y sin el tema activo. No sustituyen una prueba completa dentro de Pelican ni certifican todos los plugins externos.
+The included tests check the manifest, theme registration, and computed styles on minimal pages in light mode, dark mode, and with the theme inactive. They do not replace full testing within Pelican or certify every third-party plugin.
 
-## Solución de problemas
+## Troubleshooting
 
-| Síntoma | Comprobación |
+| Symptom | What to check |
 | --- | --- |
-| El tema no aparece | Confirma la API de temas compatible, el ZIP instalable correcto y que el plugin esté habilitado. |
-| No se aplica la apariencia | Selecciona Carbon Grid en el selector nativo y recarga; comprueba el soporte CSS del navegador. |
-| Los ajustes no se guardan | Comprueba que el proceso del panel puede escribir en su `.env`; el plugin muestra una notificación si falla. |
-| Los cambios no se ven | Guarda y recarga; si editaste `.env` manualmente, revisa la caché de configuración del panel. |
-| Los colores vuelven a los iniciales | Revisa que todos los colores sean `#RRGGBB` y los números estén dentro de sus rangos. |
-| La apariencia difiere de las capturas | Estas usan una paleta personalizada y muestran otros plugins y datos de una instalación concreta. |
-| Las imágenes del README no cargan | Conserva `docs/images/` junto al README; no copies únicamente el archivo Markdown. |
+| The theme does not appear | Confirm theme API compatibility, use the correct installable ZIP, and check that the plugin is enabled. |
+| The appearance is not applied | Select Carbon Grid in the native theme switcher, reload, and check browser CSS support. |
+| Settings are not saved | Check that the panel process can write to its `.env` file; the plugin displays a notification if saving fails. |
+| Changes are not visible | Save and reload. If you edited `.env` manually, check the panel's configuration cache. |
+| Colors revert to defaults | Ensure all colors use `#RRGGBB` and numeric settings stay within their accepted ranges. |
+| The appearance differs from the screenshots | The screenshots use a customized palette and show other plugins and data from a specific installation. |
+| README images do not load | Keep `docs/images/` alongside the README; do not copy only the Markdown file. |
 
-## Licencia
+## License
 
-Distribuido bajo la [licencia MIT](LICENSE). Copyright © 2026 BernyC. Consulta el [historial de cambios](CHANGELOG.md).
+Distributed under the [MIT license](LICENSE). Copyright © 2026 BernyC. See the [changelog](CHANGELOG.md).
