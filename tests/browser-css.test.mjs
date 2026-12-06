@@ -28,7 +28,7 @@ function findChrome() {
 function renderWithChrome(chrome, dir, active, dark) {
     const file = join(dir, (active ? 'carbon' : 'native') + '-' + (dark ? 'dark' : 'light') + '.html');
     const html = '<!DOCTYPE html><html class="' + (dark ? 'dark' : '') + '"><head>'
-        + (active ? '<meta name="carbon-grid-active" content="0.5.2">' : '')
+        + (active ? '<meta name="carbon-grid-active" content="0.5.3">' : '')
         + '<style>html{'
         + '--cg-bg:#0d0e11;--cg-surface:#16181d;--cg-accent:#ff7a3d;'
         + '--cg-secondary:#60a5fa;--cg-text:#f1f3f5;--cg-muted:#8f96a3;'
