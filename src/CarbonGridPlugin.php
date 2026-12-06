@@ -60,7 +60,7 @@ final class CarbonGridPlugin implements Plugin, HasPluginSettings, HasTheme
     {
         return [
             PanelsRenderHook::HEAD_END => static fn (): HtmlString => new HtmlString(
-                '<meta name="carbon-grid-active" content="0.5.2">'
+                '<meta name="carbon-grid-active" content="0.5.3">'
                 . '<style id="carbon-grid-variables">' . self::cssVariables(self::settings()) . '</style>'
             ),
         ];
