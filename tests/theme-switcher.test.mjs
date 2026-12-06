@@ -35,7 +35,7 @@ test('native Filament styles are not re-imported and Carbon Grid CSS is active-o
     assert.doesNotMatch(css, /@import\b[^;]*filament/i);
     assert.match(css, /@scope\s*\(html:has\(meta\[name="carbon-grid-active"\]\)\)\s*\{/);
     assert.ok(css.trimEnd().endsWith('}'));
-    assert.match(plugin, /<meta name="carbon-grid-active" content="0\.5\.2">/);
+    assert.match(plugin, /<meta name="carbon-grid-active" content="0\.5\.3">/);
     assert.ok(plugin.includes('html:has(meta[name="carbon-grid-active"])'));
     assert.match(plugin, /id="carbon-grid-variables"/);
     assert.doesNotMatch(css, /\burl\(https?:\/\//);
