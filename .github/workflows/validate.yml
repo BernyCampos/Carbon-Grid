@@ -1,0 +1,44 @@
+name: Validate Carbon Grid rc.5 theme
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['8.4', '8.5']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate PHP syntax
+        run: |
+          php -l src/CarbonGridPlugin.php
+          php -l config/carbon-grid.php
+      - name: Test theme contract and active-only CSS
+        run: node --test tests/theme-switcher.test.mjs
+      - name: Verify scoped CSS in Chromium
+        run: node --test tests/browser-css.test.mjs
+      - name: Package and verify archives
+        run: |
+          python tools/package.py --repository BernyCampos/Carbon-Grid
+          cd build
+          sha256sum --check SHA256SUMS.txt
+          unzip -t Carbon-Grid-0.5.3.zip
+          unzip -t Carbon-Grid-0.5.3-source.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: carbon-grid-rc5-php-${{ matrix.php }}
+          path: build/
