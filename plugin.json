@@ -2,7 +2,7 @@
   "id": "carbon-grid",
   "name": "Carbon Grid",
   "author": "BernyC",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "description": "Tactile architectural surfaces, crisp structural framing and adaptive studio palettes.",
   "category": "theme",
   "update_url": "https://hub.pelican.dev/plugins/carbon-grid/update.json",
@@ -14,5 +14,5 @@
     "admin",
     "server"
   ],
-  "panel_version": "1.0.0-rc.4"
+  "panel_version": "1.0.0-rc.5"
 }
