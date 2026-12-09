@@ -1,3 +1,16 @@
+# Carbon Grid v0.5.4 — Pelican 1.x compatibility
+
+**Panel constraint:** `^1.0.0` · **Plugin API:** 1 · **Panels:** admin, app, server.
+
+- Allow stable Pelican 1.x versions, excluding 2.0.0.
+- Preserve scoped theme assets and existing settings. No panel core changes, migrations or new dependencies.
+- Official theme and settings contracts are unchanged between rc.5 and 1.0.0.
+- Automated syntax, CSS, theme isolation and archive checks must pass before release; live 1.0.0 and later minor version testing remains pending.
+
+Install `Carbon-Grid-0.5.4.zip`; the update feed lists the 1.0.0 target. Pelican Hub publication is separate. Keep v0.5.3 for rc.5.
+
+## Previous release
+
 # Carbon Grid v0.5.3 — Pelican Panel rc.5 compatibility
 
 **Pelican target:** `1.0.0-rc.5` (released 6 December 2026) · **Plugin API:** 1 · **Panels:** `admin`, `app`, `server`.

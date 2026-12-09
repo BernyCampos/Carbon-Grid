@@ -2,8 +2,8 @@
 
 A visual theme for **Pelican Panel** featuring a micro-grid background, solid surfaces, crisp borders, and independent light and dark color palettes.
 
-**Version:** 0.5.3 · **Author:** BernyC · **License:** MIT  
-**Declared manifest target:** Pelican Panel 1.0.0-rc.5 · Plugin API 1 · `app`, `admin`, and `server` panels.
+**Version:** 0.5.4 · **Author:** BernyC · **License:** MIT  
+**Declared manifest target:** Pelican Panel ^1.0.0 · Plugin API 1 · `app`, `admin`, and `server` panels.
 
 ![Server list with dark cards, status indicators, and a grid background](docs/images/servers.png)
 
@@ -55,8 +55,8 @@ The screenshots document dark mode. The light palette is implemented in the code
 
 ## Installation
 
-1. Check that your Pelican installation supports the `HasTheme` API. This package's manifest declares `1.0.0-rc.5`; compatibility with other versions has not been certified here.
-2. Use **`Carbon-Grid-0.5.3.zip`**, the installable package generated in `build/`. The `Carbon-Grid-0.5.3-source.zip` archive also includes tests and development tools.
+1. Check that your Pelican installation supports the `HasTheme` API. This package's manifest declares `^1.0.0`; compatibility with other versions has not been certified here.
+2. Use **`Carbon-Grid-0.5.4.zip`**, the installable package generated in `build/`. The `Carbon-Grid-0.5.4-source.zip` archive also includes tests and development tools.
 3. Open **Plugins** in the administration panel and import the installable ZIP.
 4. Enable **Carbon Grid** and select it using the panel's native theme switcher.
 5. Open its settings, save your preferred appearance, and reload the page.
@@ -174,13 +174,13 @@ The browser test detects Chrome/Chromium on Linux and Chrome/Edge in common Wind
 
 The packaging tool generates:
 
-- `build/Carbon-Grid-0.5.3.zip`: the installable plugin, documentation, license, and screenshots.
-- `build/Carbon-Grid-0.5.3-source.zip`: everything above, plus tests and tools.
+- `build/Carbon-Grid-0.5.4.zip`: the installable plugin, documentation, license, and screenshots.
+- `build/Carbon-Grid-0.5.4-source.zip`: everything above, plus tests and tools.
 - `build/SHA256SUMS.txt`: SHA-256 checksums for both ZIP archives.
 
 Screenshots are included in **both packages**, so the README remains usable after extraction. Packages are not recursively included inside themselves.
 
-The `--repository owner/repository` option also generates `build/update.json` with an expected `v0.5.3` release URL. It does not create that release, upload files, or change the manifest URL. Use it only when preparing an actual distribution channel.
+The `--repository owner/repository` option also generates `build/update.json` with an expected `v0.5.4` release URL. It does not create that release, upload files, or change the manifest URL. Use it only when preparing an actual distribution channel.
 
 The included tests check the manifest, theme registration, and computed styles on minimal pages in light mode, dark mode, and with the theme inactive. They do not replace full testing within Pelican or certify every third-party plugin.
 
@@ -202,4 +202,4 @@ Distributed under the [MIT license](LICENSE). Copyright © 2026 BernyC. See the 
 
 ## Pelican rc.5 compatibility note
 
-Carbon Grid v0.5.3 targets Pelican `1.0.0-rc.5` (6 December 2026). The official HasTheme, HasPluginSettings, ThemeService and EnvironmentWriterTrait sources remain unchanged from rc.4, so no theme runtime API rewrite was needed. Existing screenshots and static CSS fixtures do not certify all new rc.5 views. Verify signed-in devices, Filament 2FA, schedule forms, async file loading, Monaco light/dark mode, mobile console scrolling and permission-restricted accounts on staging. Keep Carbon Grid v0.5.2 for rc.4. The older v0.5.2 ZIPs tracked under `build/` are historical; the v0.5.3 artifacts are produced by CI and must be published separately.
+Carbon Grid v0.5.4 targets Pelican `^1.0.0` (6 December 2026). The official HasTheme, HasPluginSettings, ThemeService and EnvironmentWriterTrait sources remain unchanged from rc.4, so no theme runtime API rewrite was needed. Existing screenshots and static CSS fixtures do not certify all new rc.5 views. Verify signed-in devices, Filament 2FA, schedule forms, async file loading, Monaco light/dark mode, mobile console scrolling and permission-restricted accounts on staging. Keep Carbon Grid v0.5.2 for rc.4. The older v0.5.2 ZIPs tracked under `build/` are historical; the v0.5.4 artifacts are produced by CI and must be published separately.
