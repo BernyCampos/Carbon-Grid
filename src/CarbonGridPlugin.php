@@ -16,7 +16,9 @@ use Filament\Panel;
 use Filament\Schemas\Components\Section;
 use Filament\Support\Colors\Color;
 use Filament\View\PanelsRenderHook;
+use Illuminate\Foundation\ViteException;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\HtmlString;
 use Throwable;
 
@@ -33,9 +35,19 @@ final class CarbonGridPlugin implements Plugin, HasPluginSettings, HasTheme
     {
     }
 
+    private const THEME_ENTRY = 'plugins/carbon-grid/resources/css/theme.css';
+
     public function getThemeViteEntry(): string|array|null
     {
-        return 'plugins/carbon-grid/resources/css/theme.css';
+        try {
+            // Panel updates can replace public/build with a manifest lacking plugin assets.
+            Vite::asset(self::THEME_ENTRY);
+
+            return self::THEME_ENTRY;
+        } catch (ViteException) {
+            // Do not pass an unresolved entry to Filament's Vite renderer.
+            return null;
+        }
     }
 
     public function getThemeColors(): array
@@ -59,11 +71,26 @@ final class CarbonGridPlugin implements Plugin, HasPluginSettings, HasTheme
     public function getThemeRenderHooks(): array
     {
         return [
-            PanelsRenderHook::HEAD_END => static fn (): HtmlString => new HtmlString(
-                '<meta name="carbon-grid-active" content="0.5.4">'
+            PanelsRenderHook::HEAD_END => fn (): HtmlString => new HtmlString(
+                '<meta name="carbon-grid-active" content="0.5.5">'
                 . '<style id="carbon-grid-variables">' . self::cssVariables(self::settings()) . '</style>'
+                . ($this->getThemeViteEntry() === null ? self::fallbackStyles() : '')
             ),
         ];
+    }
+
+    private static function fallbackStyles(): string
+    {
+        // The packaged stylesheet is standalone, scoped and has no remote imports.
+        $path = dirname(__DIR__) . '/resources/css/theme.css';
+        $css = is_readable($path) ? @file_get_contents($path) : false;
+
+        // An incomplete installation must not prevent the native panel from rendering.
+        if ($css === false || $css === '' || stripos($css, '</style') !== false) {
+            return '';
+        }
+
+        return '<style id="carbon-grid-fallback">' . $css . '</style>';
     }
 
     private const DEFAULTS = [

@@ -37,7 +37,7 @@ def build(repository: str | None) -> None:
     assert plugin["id"] == "carbon-grid"
     assert plugin["category"] == "theme"
     assert plugin["api_version"] == 1
-    assert plugin["version"] == "0.5.4"
+    assert plugin["version"] == "0.5.5"
     assert plugin["panel_version"] == "^1.0.0"
     assert "meta" not in plugin
     assert (ROOT / "resources/css/theme.css").is_file()
@@ -69,13 +69,12 @@ def build(repository: str | None) -> None:
     )
     if repository:
         assert re.fullmatch(r"[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+", repository)
-        feed = {
-            "1.0.0": {
-                "version": version,
-                "download_url": f"https://github.com/{repository}/releases/download/v{version}/{archives[0].name}",
-                "sha256": checksum(archives[0]),
-            }
+        release = {
+            "version": version,
+            "download_url": f"https://github.com/{repository}/releases/download/v{version}/{archives[0].name}",
+            "sha256": checksum(archives[0]),
         }
+        feed = {target: release for target in ("1.0.0", "1.0.1")}
         (output / "update.json").write_text(json.dumps(feed, indent=2) + "\n", encoding="utf8")
 
 if __name__ == "__main__":

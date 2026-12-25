@@ -1,5 +1,12 @@
 ﻿# Changelog
 
+## 0.5.5 — Pelican 1.0.1 asset recovery (2026-12-25)
+
+- Guard the Carbon Grid Vite entry against missing manifest entries after panel updates.
+- Fall back to the bundled scoped stylesheet through the native active-theme hook; return to Vite when rebuilt.
+- Preserve palettes, settings, plugin API 1 and the `^1.0.0` compatibility constraint.
+- Add PHP regression coverage for compiled and missing assets; include Pelican 1.0.1 in the GitHub update feed.
+
 ## 0.5.4 — Pelican Panel 1.x compatibility
 
 - Declare `panel_version: ^1.0.0` and preserve plugin API 1.

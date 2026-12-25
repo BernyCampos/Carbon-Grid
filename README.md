@@ -2,8 +2,8 @@
 
 A visual theme for **Pelican Panel** featuring a micro-grid background, solid surfaces, crisp borders, and independent light and dark color palettes.
 
-**Version:** 0.5.4 · **Author:** BernyC · **License:** MIT  
-**Declared manifest target:** Pelican Panel ^1.0.0 · Plugin API 1 · `app`, `admin`, and `server` panels.
+**Version:** 0.5.5 · **Author:** BernyC · **License:** MIT  
+**Declared manifest target:** Pelican Panel ^1.0.0 (includes 1.0.1) · Plugin API 1 · `app`, `admin`, and `server` panels.
 
 ![Server list with dark cards, status indicators, and a grid background](docs/images/servers.png)
 
@@ -56,7 +56,7 @@ The screenshots document dark mode. The light palette is implemented in the code
 ## Installation
 
 1. Check that your Pelican installation supports the `HasTheme` API. This package's manifest declares `^1.0.0`; compatibility with other versions has not been certified here.
-2. Use **`Carbon-Grid-0.5.4.zip`**, the installable package generated in `build/`. The `Carbon-Grid-0.5.4-source.zip` archive also includes tests and development tools.
+2. Use **`Carbon-Grid-0.5.5.zip`**, the installable package generated in `build/`. The `Carbon-Grid-0.5.5-source.zip` archive also includes tests and development tools.
 3. Open **Plugins** in the administration panel and import the installable ZIP.
 4. Enable **Carbon Grid** and select it using the panel's native theme switcher.
 5. Open its settings, save your preferred appearance, and reload the page.
@@ -141,8 +141,9 @@ Keep color values quoted when editing `.env`. If you edit this file manually and
 | Activation marker | `carbon-grid-active` |
 | Dynamic style element | `carbon-grid-variables` |
 | Pelican CSS entry point | `plugins/carbon-grid/resources/css/theme.css` |
+| Recovery stylesheet | `carbon-grid-fallback` (used only if the Vite entry is unavailable) |
 
-The theme leaves `register()` and `boot()` empty and exposes its styles, colors, and marker through `HasTheme`. It includes no database migrations or remote font resources in its CSS.
+The theme leaves `register()` and `boot()` empty and exposes its styles, colors, and marker through `HasTheme`. It includes no database migrations or remote font resources in its CSS. When Laravel cannot resolve the compiled Carbon Grid entry, the native theme hook loads the packaged, scoped CSS directly. This prevents the missing theme asset from blocking page rendering after a panel update. A normal rebuild restores the compiled Vite stylesheet automatically.
 
 The manifest retains a Pelican Hub update URL. Its availability and publication have not been verified; including it does not guarantee automatic updates. Publishing a repository or generating a ZIP does not publish that update channel by itself.
 
@@ -166,6 +167,7 @@ carbon-grid/
 From the project root, with Node.js, Python 3.10+, and Chrome/Chromium available:
 
 ```sh
+php tests/vite-fallback.test.php
 node --test tests/theme-switcher.test.mjs tests/browser-css.test.mjs
 python tools/package.py
 ```
@@ -174,13 +176,13 @@ The browser test detects Chrome/Chromium on Linux and Chrome/Edge in common Wind
 
 The packaging tool generates:
 
-- `build/Carbon-Grid-0.5.4.zip`: the installable plugin, documentation, license, and screenshots.
-- `build/Carbon-Grid-0.5.4-source.zip`: everything above, plus tests and tools.
+- `build/Carbon-Grid-0.5.5.zip`: the installable plugin, documentation, license, and screenshots.
+- `build/Carbon-Grid-0.5.5-source.zip`: everything above, plus tests and tools.
 - `build/SHA256SUMS.txt`: SHA-256 checksums for both ZIP archives.
 
 Screenshots are included in **both packages**, so the README remains usable after extraction. Packages are not recursively included inside themselves.
 
-The `--repository owner/repository` option also generates `build/update.json` with an expected `v0.5.4` release URL. It does not create that release, upload files, or change the manifest URL. Use it only when preparing an actual distribution channel.
+The `--repository owner/repository` option also generates `build/update.json` with an expected `v0.5.5` release URL. It does not create that release, upload files, or change the manifest URL. Use it only when preparing an actual distribution channel.
 
 The included tests check the manifest, theme registration, and computed styles on minimal pages in light mode, dark mode, and with the theme inactive. They do not replace full testing within Pelican or certify every third-party plugin.
 
@@ -188,6 +190,7 @@ The included tests check the manifest, theme registration, and computed styles o
 
 | Symptom | What to check |
 | --- | --- |
+| HTTP 500 after a Pelican update (`Unable to locate file in Vite manifest`) | Update to v0.5.5. It falls back to the packaged stylesheet if the Carbon Grid entry is unavailable. To restore compiled assets, run `yarn install && yarn build && php artisan optimize:clear` in the Pelican installation directory. |
 | The theme does not appear | Confirm theme API compatibility, use the correct installable ZIP, and check that the plugin is enabled. |
 | The appearance is not applied | Select Carbon Grid in the native theme switcher, reload, and check browser CSS support. |
 | Settings are not saved | Check that the panel process can write to its `.env` file; the plugin displays a notification if saving fails. |
@@ -200,6 +203,6 @@ The included tests check the manifest, theme registration, and computed styles o
 
 Distributed under the [MIT license](LICENSE). Copyright © 2026 BernyC. See the [changelog](CHANGELOG.md).
 
-## Pelican rc.5 compatibility note
+## Pelican 1.x compatibility note
 
-Carbon Grid v0.5.4 targets Pelican `^1.0.0` (6 December 2026). The official HasTheme, HasPluginSettings, ThemeService and EnvironmentWriterTrait sources remain unchanged from rc.4, so no theme runtime API rewrite was needed. Existing screenshots and static CSS fixtures do not certify all new rc.5 views. Verify signed-in devices, Filament 2FA, schedule forms, async file loading, Monaco light/dark mode, mobile console scrolling and permission-restricted accounts on staging. Keep Carbon Grid v0.5.2 for rc.4. The older v0.5.2 ZIPs tracked under `build/` are historical; the v0.5.4 artifacts are produced by CI and must be published separately.
+Carbon Grid v0.5.5 targets Pelican `^1.0.0` and addresses a missing Vite manifest entry observed on Pelican 1.0.1 after updating the panel. Automated tests verify the missing-entry fallback; full live-panel testing remains pending. Existing screenshots and static CSS fixtures do not certify all new rc.5 views. Verify signed-in devices, Filament 2FA, schedule forms, async file loading, Monaco light/dark mode, mobile console scrolling and permission-restricted accounts on staging. Keep Carbon Grid v0.5.2 for rc.4. The older v0.5.2 ZIPs tracked under `build/` are historical; download the current artifacts from GitHub Releases. Pelican Hub publication is separate.

@@ -7,12 +7,12 @@ const plugin = read('src/CarbonGridPlugin.php');
 const css = read('resources/css/theme.css');
 const manifest = JSON.parse(read('plugin.json'));
 
-test('Carbon Grid 0.5.4 manifest targets Pelican native theme switcher', () => {
+test('Carbon Grid 0.5.5 manifest targets Pelican native theme switcher', () => {
     assert.equal(manifest.id, 'carbon-grid');
     assert.equal(manifest.name, 'Carbon Grid');
     assert.equal(manifest.category, 'theme');
     assert.equal(manifest.api_version, 1);
-    assert.equal(manifest.version, '0.5.4');
+    assert.equal(manifest.version, '0.5.5');
     assert.equal(manifest.panel_version, '^1.0.0');
     assert.equal(manifest.update_url, 'https://pelican.dev/plugins/carbon-grid/update.json');
     assert.deepEqual(manifest.panels, ['app', 'admin', 'server']);
@@ -30,13 +30,16 @@ test('theme styling is registered only through HasTheme methods', () => {
     assert.match(plugin, /plugins\/carbon-grid\/resources\/css\/theme\.css/);
     assert.match(plugin, /Color::hex\(\$settings\['accent'\]\)/);
     assert.match(plugin, /PanelsRenderHook::HEAD_END/);
+    assert.match(plugin, /Vite::asset\(self::THEME_ENTRY\)/);
+    assert.match(plugin, /catch \(ViteException\)\s*\{[^}]*return null;/s);
+    assert.match(plugin, /id="carbon-grid-fallback"/);
 });
 
 test('native Filament styles are not re-imported and Carbon Grid CSS is active-only', () => {
     assert.doesNotMatch(css, /@import\b[^;]*filament/i);
     assert.match(css, /@scope\s*\(html:has\(meta\[name="carbon-grid-active"\]\)\)\s*\{/);
     assert.ok(css.trimEnd().endsWith('}'));
-    assert.match(plugin, /<meta name="carbon-grid-active" content="0\.5\.4">/);
+    assert.match(plugin, /<meta name="carbon-grid-active" content="0\.5\.5">/);
     assert.ok(plugin.includes('html:has(meta[name="carbon-grid-active"])'));
     assert.match(plugin, /id="carbon-grid-variables"/);
     assert.doesNotMatch(css, /\burl\(https?:\/\//);

@@ -1,3 +1,18 @@
+# Carbon Grid v0.5.5 — Pelican 1.0.1 asset recovery
+
+**Panel constraint:** `^1.0.0` · **Plugin API:** 1 · **Panels:** app, admin, server.
+
+- Prevent the Carbon Grid missing Vite manifest entry from causing HTTP 500 after a panel update.
+- Use the packaged scoped stylesheet when the compiled theme entry is unavailable; automatically return to the normal compiled stylesheet when assets are rebuilt.
+- Preserve existing appearance, palettes, settings and integration. No migrations, core modifications or new dependencies.
+- Add PHP regression tests for asset recovery and package/update metadata for Pelican 1.0.0 and 1.0.1.
+
+Install `Carbon-Grid-0.5.5.zip`. If necessary, rebuild the panel assets using `yarn install && yarn build && php artisan optimize:clear` from the panel root.
+
+Automated syntax, runtime fallback fixtures, scoped CSS and ZIP validation must pass before release. Full testing on a live Pelican 1.0.1 instance is still pending. GitHub publishes the archives and update feed; Pelican Hub publication is separate.
+
+## Previous release
+
 # Carbon Grid v0.5.4 — Pelican 1.x compatibility
 
 **Panel constraint:** `^1.0.0` · **Plugin API:** 1 · **Panels:** admin, app, server.
